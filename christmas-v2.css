@@ -1,0 +1,235 @@
+/* ============================================================
+   Christmas v2 — "Paper & Pine"
+   设计原则：
+   1. 只有两个色相：墨绿（#1F3B32 / #2E5544）+ 暖纸白（#FDFBF7）
+      陶土红 #B5643F 仅作极小面积点缀（挂饰、松果）
+   2. 不用深色大色块，避免页面被切成"重-轻-重"三段
+   3. 圣诞元素用"形"表达，不用"点"：松枝带、雪坡、挂饰，全部大到能被看见
+   4. 雪不做散点，做成一条柔和雪坡
+   Rollback: 删除本文件与 HTML 中的装饰节点即可完全还原。
+   ============================================================ */
+
+:root {
+    --paper:      #FDFBF7;
+    --paper-2:    #F8F4EC;
+    --ink:        #1F3B32;
+    --pine:       #2E5544;
+    --pine-soft:  #6B7F76;
+    --clay:       #B5643F;
+    --line:       rgba(46, 85, 68, .16);
+}
+
+/* ---------- 1. 纸面底色，替掉照片与深色块 ---------- */
+body {
+    background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    color: var(--ink);
+}
+body::before {
+    background-image: none !important;
+    opacity: 0 !important;
+}
+
+/* ---------- 2. Header：纸面上的雪坡，不是深色块 ---------- */
+header {
+    background:
+        radial-gradient(900px 320px at 50% -30%, rgba(46, 85, 68, .10), transparent 70%),
+        #F1EDE3;
+    border-bottom: none;
+    padding: 96px 20px 84px;
+    overflow: hidden;
+}
+header .header-content { position: relative; z-index: 3; }
+
+header .site-title,
+header h1 {
+    color: var(--ink);
+    text-shadow: none;
+    letter-spacing: -0.8px;
+}
+header .site-title { font-weight: 800; }
+header p {
+    color: var(--pine-soft);
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+/* 松枝带：横贯全宽的识别符号 */
+header::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 44px;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%2244%22%20viewBox%3D%220%200%20160%2044%22%3E%3Cpath%20d%3D%22M0%2010%20Q40%202%2080%2010%20T160%2010%22%20fill%3D%22none%22%20stroke%3D%22%232E5544%22%20stroke-width%3D%221.3%22%2F%3E%3Cg%20stroke%3D%22%232E5544%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M10%209%20l-7-8M10%209%20l7-8M10%209%20l-3-10M10%209%20l3-10%22%2F%3E%3Cpath%20d%3D%22M50%2011%20l-7-8M50%2011%20l7-8M50%2011%20l-3-10M50%2011%20l3-10%22%2F%3E%3Cpath%20d%3D%22M90%209%20l-7-8M90%209%20l7-8M90%209%20l-3-10M90%209%20l3-10%22%2F%3E%3Cpath%20d%3D%22M130%2011%20l-7-8M130%2011%20l7-8M130%2011%20l-3-10M130%2011%20l3-10%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2214%22%20r%3D%222.6%22%20fill%3D%22%23B5643F%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2216%22%20r%3D%222.4%22%20fill%3D%22%23B5643F%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2214%22%20r%3D%222.6%22%20fill%3D%22%23B5643F%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2216%22%20r%3D%222.4%22%20fill%3D%22%23B5643F%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: repeat-x;
+    background-position: center top;
+    background-size: 160px 44px;
+    z-index: 2;
+    pointer-events: none;
+    opacity: .9;
+}
+
+/* 雪坡：header 底部一条柔和弧线 */
+header::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 64px;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2034%20C%20180%208%2C%20320%2052%2C%20480%2030%20C%20640%208%2C%20760%2046%2C%20920%2026%20C%201080%206%2C%201240%2044%2C%201440%2024%20L1440%2064%20L0%2064%20Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M0%2046%20C%20200%2028%2C%20340%2058%2C%20520%2042%20C%20700%2026%2C%20860%2056%2C%201040%2040%20C%201220%2024%2C%201330%2050%2C%201440%2038%20L1440%2064%20L0%2064%20Z%22%20fill%3D%22%23F1ECE1%22%20opacity%3D%22.85%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 悬挂的圣诞球：页面右上的一处明确视觉锚点 */
+.ornament {
+    position: absolute;
+    top: 0;
+    right: 7vw;
+    width: 74px;
+    height: 150px;
+    z-index: 4;
+    pointer-events: none;
+    animation: sway 7s ease-in-out infinite;
+    transform-origin: 50% 0;
+}
+@keyframes sway {
+    0%, 100% { transform: rotate(-2.2deg); }
+    50%      { transform: rotate(2.2deg); }
+}
+
+/* ---------- 3. 导航：去掉色块，留图标与文字 ---------- */
+.main-nav {
+    background: rgba(253, 251, 247, .92);
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+}
+.main-nav a {
+    color: #6B7F76;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.main-nav a svg {
+    width: 17px; height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+    transition: transform .25s ease;
+}
+.main-nav a:hover svg { transform: translateY(-1px); }
+.main-nav a:hover,
+.main-nav a.active {
+    background: rgba(46, 85, 68, .07);
+    color: var(--pine);
+}
+.lang-switch-nav a {
+    background: transparent !important;
+    color: var(--pine) !important;
+    border: 1px solid var(--pine);
+    border-radius: 20px;
+    padding: 7px 15px !important;
+}
+.lang-switch-nav a:hover {
+    background: var(--pine) !important;
+    color: var(--paper) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* ---------- 4. 内容区：统一到墨绿，去掉紫色 ---------- */
+.intro-section h1 { color: var(--ink); }
+.intro-section p { color: #4A7360; }
+
+.stat-num { color: var(--pine); }
+.stat-label { color: var(--pine-soft); }
+.stats-row a {
+    background: rgba(255, 255, 255, .72);
+    border: 1px solid var(--line);
+}
+.stats-row a:hover {
+    box-shadow: 0 6px 20px rgba(31, 59, 50, .08);
+    border-color: rgba(46, 85, 68, .28);
+}
+
+.highlight-section h2 { color: var(--ink); }
+.highlight-sub { color: var(--pine-soft); }
+.highlight-card {
+    background: rgba(255, 255, 255, .78);
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 24px rgba(31, 59, 50, .05);
+}
+.highlight-card:hover {
+    box-shadow: 0 14px 36px rgba(31, 59, 50, .10);
+    border-color: rgba(46, 85, 68, .24);
+}
+.highlight-card::before {
+    background: linear-gradient(90deg, var(--pine), rgba(46, 85, 68, 0));
+    height: 2px;
+}
+.highlight-card h3 a { color: var(--ink); }
+.highlight-tag {
+    color: var(--pine);
+    background: rgba(46, 85, 68, .07);
+    font-weight: 600;
+    letter-spacing: .06em;
+}
+.highlight-stack {
+    color: var(--pine);
+    background: rgba(46, 85, 68, .06);
+    border: none;
+}
+.highlight-links a { color: var(--pine); }
+.more-links a { color: var(--pine); border-bottom-color: var(--line); }
+.more-links a:hover { color: var(--clay); }
+
+/* ---------- 5. Footer：纸面收尾 + 手写祝福 ---------- */
+footer {
+    background: var(--paper-2);
+    color: var(--pine-soft);
+    border-top: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    padding-top: 52px;
+}
+footer .copyright { color: #6B7F76; }
+footer .footer-links a { color: var(--pine); }
+footer .footer-links a:hover { color: var(--clay); }
+
+.merry {
+    display: block;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.66rem;
+    letter-spacing: .04em;
+    color: var(--clay);
+    margin-bottom: 18px;
+}
+.merry span {
+    display: block;
+    font-family: inherit;
+    font-style: normal;
+    font-size: .68rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--pine-soft);
+    margin-top: 8px;
+}
+
+/* ---------- 6. 无障碍 ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .ornament { animation: none; }
+}
+@media (max-width: 768px) {
+    header { padding: 72px 20px 64px; }
+    .ornament { width: 52px; height: 104px; right: 4vw; }
+    header::before { height: 34px; background-size: 124px 34px; }
+    header::after { height: 40px; }
+    .main-nav a svg { width: 15px; height: 15px; }
+    .merry { font-size: 1.12rem; }
+}
