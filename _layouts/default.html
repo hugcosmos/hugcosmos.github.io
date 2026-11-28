@@ -38,7 +38,8 @@
     {"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","author":{"@type":"Person","name":"Nicky","url":"{{ site.url }}/"},"mainEntityOfPage":"{{ _canonical }}","inLanguage":"{{ page.lang | default: 'en' }}","description":{{ _desc | jsonify }}}
     </script>
 {%- endif %}
-    <link rel="stylesheet" href="{{ site.baseurl }}/styles.css">
+    <link rel="stylesheet" href="{{ site.baseurl }}/styles-green3.css?v=1">
+    <link rel="stylesheet" href="{{ site.baseurl }}/christmas-v2.css?v=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     {% if page.name == "blog.html" %}
     <style>
@@ -55,12 +56,12 @@
 
         .blog-header h1 {
             font-size: 2.5em;
-            color: #4a148c;
+            color: #1F3B32;
             margin-bottom: 15px;
         }
 
         .blog-header p {
-            color: #7b1fa2;
+            color: #2E5544;
             font-size: 1.1em;
         }
 
@@ -73,14 +74,14 @@
             border-radius: 16px;
             padding: 30px;
             margin-bottom: 30px;
-            box-shadow: 0 10px 40px rgba(74, 20, 140, 0.15);
+            box-shadow: 0 10px 40px rgba(31, 59, 50, 0.15);
             transition: transform 0.3s, box-shadow 0.3s;
-            border: 1px solid rgba(123, 31, 162, 0.1);
+            border: 1px solid rgba(46, 85, 68, 0.1);
         }
 
         .post-item:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 50px rgba(123, 31, 162, 0.2);
+            box-shadow: 0 15px 50px rgba(46, 85, 68, 0.2);
         }
 
         .post-item h2 {
@@ -88,18 +89,18 @@
         }
 
         .post-item h2 a {
-            color: #1a1a2e;
+            color: #1F3B32;
             text-decoration: none;
             font-size: 1.8em;
             transition: color 0.3s;
         }
 
         .post-item h2 a:hover {
-            color: #7b1fa2;
+            color: #2E5544;
         }
 
         .post-meta {
-            color: #7b1fa2;
+            color: #2E5544;
             font-size: 0.9em;
             margin-bottom: 15px;
         }
@@ -113,7 +114,7 @@
         }
 
         .post-excerpt {
-            color: #4a4a68;
+            color: #4A7360;
             line-height: 1.7;
             margin-bottom: 20px;
         }
@@ -124,7 +125,7 @@
 
         .tag {
             display: inline-block;
-            background: linear-gradient(135deg, #7b1fa2 0%, #9c4dcc 100%);
+            background: linear-gradient(135deg, #2E5544 0%, #4A7360 100%);
             color: white;
             padding: 5px 12px;
             border-radius: 15px;
@@ -135,25 +136,25 @@
         }
 
         .tag:hover {
-            background: linear-gradient(135deg, #9c4dcc 0%, #e040fb 100%);
+            background: linear-gradient(135deg, #4A7360 0%, #6B7F76 100%);
             transform: translateY(-2px);
         }
 
         .read-more {
             display: inline-block;
-            background: linear-gradient(135deg, #7b1fa2 0%, #e040fb 100%);
+            background: linear-gradient(135deg, #2E5544 0%, #6B7F76 100%);
             color: white;
             padding: 10px 25px;
             text-decoration: none;
             border-radius: 25px;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(123, 31, 162, 0.4);
+            box-shadow: 0 4px 15px rgba(46, 85, 68, 0.4);
         }
 
         .read-more:hover {
-            background: linear-gradient(135deg, #9c4dcc 0%, #e040fb 100%);
+            background: linear-gradient(135deg, #4A7360 0%, #6B7F76 100%);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(123, 31, 162, 0.6);
+            box-shadow: 0 6px 20px rgba(46, 85, 68, 0.6);
         }
 
         .tag-filter {
@@ -163,8 +164,8 @@
 
         .tag-filter button {
             background: rgba(255, 255, 255, 0.9);
-            border: 2px solid #7b1fa2;
-            color: #7b1fa2;
+            border: 2px solid #2E5544;
+            color: #2E5544;
             padding: 8px 20px;
             margin: 5px;
             border-radius: 25px;
@@ -174,7 +175,7 @@
 
         .tag-filter button:hover,
         .tag-filter button.active {
-            background: linear-gradient(135deg, #7b1fa2 0%, #9c4dcc 100%);
+            background: linear-gradient(135deg, #2E5544 0%, #4A7360 100%);
             color: white;
             border-color: transparent;
         }
@@ -192,11 +193,11 @@
     <nav class="main-nav">
         <div class="container">
             <ul>
-                <li><a href="{{ site.baseurl }}/" {% if page.layout == 'home' %}class="active"{% endif %}>Home</a></li>
-                <li><a href="{{ site.baseurl }}/blog.html" {% if page.name == 'blog.html' %}class="active"{% endif %}>Blog</a></li>
-                <li><a href="{{ site.baseurl }}/ai-agents.html" {% if page.name == 'ai-agents.html' %}class="active"{% endif %}>AI Agents</a></li>
-                <li><a href="{{ site.baseurl }}/projects.html" {% if page.name == 'projects.html' %}class="active"{% endif %}>Projects</a></li>
-                <li><a href="{{ site.baseurl }}/about.html" {% if page.name == 'about.html' %}class="active"{% endif %}>About Me</a></li>
+                <li><a href="{{ site.baseurl }}/" {% if page.layout == 'home' %}class="active"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</a></li>
+                <li><a href="{{ site.baseurl }}/blog.html" {% if page.name == 'blog.html' %}class="active"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>Blog</a></li>
+                <li><a href="{{ site.baseurl }}/ai-agents.html" {% if page.name == 'ai-agents.html' %}class="active"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.5 6.6l17 10.8M20.5 6.6 3.5 17.4"/></svg>AI Agents</a></li>
+                <li><a href="{{ site.baseurl }}/projects.html" {% if page.name == 'projects.html' %}class="active"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v13H3z"/><path d="M3 12h18M12 8v13"/><path d="M12 8S10 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Projects</a></li>
+                <li><a href="{{ site.baseurl }}/about.html" {% if page.name == 'about.html' %}class="active"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-5.5"/><path d="M12 14.5c-3.6 0-6.2-2.6-6.2-6.2 3.6 0 6.2 2.6 6.2 6.2z"/><path d="M12 14.5c3.6 0 6.2-2.6 6.2-6.2-3.6 0-6.2 2.6-6.2 6.2z"/><circle cx="12" cy="18.2" r="1.5" fill="currentColor" stroke="none"/></svg>About Me</a></li>
                 {% if page.lang == 'zh' %}
                 <li class="lang-switch-nav"><a href="{{ site.baseurl }}/{% if page.name == 'blog.zh.html' %}blog.html{% elsif page.name == 'projects.zh.html' %}projects.html{% elsif page.name == 'about.zh.html' %}about.html{% elsif page.name == 'ai-agents.zh.html' %}ai-agents.html{% else %}index.html{% endif %}">English</a></li>
                 {% else %}
